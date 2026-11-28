@@ -1,11 +1,11 @@
 ---
 import About from "../components/home/About.astro";
 import Connect from "../components/home/Connect.astro";
+import Hero from "../components/home/Hero.astro";
 import LatestPosts from "../components/home/LatestPosts.astro";
 import ProjectsPreview from "../components/home/ProjectsPreview.astro";
 import WorkPreview from "../components/home/WorkPreview.astro";
 import Container from "../components/ui/Container.astro";
-import PageHero from "../components/ui/PageHero.astro";
 import { getPosts } from "../data/posts";
 import { getProjects } from "../data/projects";
 import { profile } from "../data/site";
@@ -19,19 +19,7 @@ const workExperience = await getWorkExperience();
 
 <BaseLayout title="Home" description={profile.defaultDescription}>
   <Container>
-    <PageHero
-      title={profile.greeting}
-      eyebrow={profile.role}
-      description={profile.intro[0]}
-    >
-      <Fragment slot="title">
-        {profile.greeting}
-        <span class="wave text-[0.8em]" aria-hidden="true">👋🏻</span>
-      </Fragment>
-      <div class="animate mt-8">
-        <a href="/projects" class="btn btn-primary">View projects</a>
-      </div>
-    </PageHero>
+    <Hero />
     <About />
     <ProjectsPreview projects={projects.slice(0, 4)} />
     <WorkPreview experiences={workExperience.slice(0, 3)} />

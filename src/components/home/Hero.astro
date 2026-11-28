@@ -1,0 +1,100 @@
+---
+import { getProjects } from "../../data/projects";
+import { heroFacts, profile } from "../../data/site";
+import ArrowIcon from "../ui/ArrowIcon.astro";
+import Divider from "../ui/Divider.astro";
+import Icon from "../ui/Icon.astro";
+import { portraitCols, portraitRows } from "../../data/portrait";
+import Portrait from "./Portrait.astro";
+
+const projectCount = (await getProjects()).length;
+const facts = heroFacts.map((fact) =>
+  fact.label === "Case studies" ? { ...fact, value: String(projectCount) } : fact,
+);
+---
+
+<!-- Home hero: role badge, two-tone headline, intro, two calls to action,
+     the ASCII portrait standing on the metrics line at the right, and a
+     strip of quick facts. Hero + metrics fill the first screen (viewport minus the 4rem
+     fixed header). -->
+<section class="relative bleed flex min-h-[calc(100svh-4rem)] flex-col">
+  <!-- Below `lg` the portrait sits behind the text in a lighter ink,
+       standing on the metrics line with its right half past the right
+       rail, so only the left side of the body shows. From `lg` it stands on the
+       metrics line at the right, nudged past the right rail so that arm
+       is cut, sized by the height left above the metrics strip; the text
+       keeps clear of the face and the portrait thins out wherever it runs
+       under the text. -->
+  <div
+    class="relative flex flex-1 flex-col overflow-hidden [--portrait-size:min(8px,calc((100svh-20rem)/var(--portrait-rows)))] sm:[--portrait-size:min(9px,calc((100svh-17rem)/var(--portrait-rows)))] lg:[--portrait-size:min(9px,calc((100svh-17rem)/var(--portrait-rows)))]"
+    style={`--portrait-rows:${portraitRows};--portrait-w:calc(${portraitCols} * 0.6 * var(--portrait-size))`}
+  >
+    <div
+      class="@container relative z-10 flex flex-1 flex-col justify-center px-(--gutter) pt-10 pb-8 sm:py-14 lg:mr-[calc(var(--portrait-w)*0.6)]"
+      data-hero-text
+    >
+    <p
+      class="animate inline-flex h-7 w-fit items-center gap-2 border border-line bg-page px-2.5 font-mono text-[11px] font-medium tracking-[0.08em] text-neutral-700 uppercase dark:text-neutral-300"
+    >
+      <span class="size-1.5 bg-neutral-950 dark:bg-neutral-50" aria-hidden="true"></span>
+      {profile.role}
+    </p>
+
+    <!-- Title size follows the hero's width (container units) so the
+         greeting and wave always fit on one line. -->
+    <h1
+      class="animate heading-xl mt-5 text-[clamp(24px,calc(100cqw/11),72px)] leading-[1.06] sm:mt-6 sm:leading-[1.04]"
+    >
+      <span class="whitespace-nowrap">
+        {profile.greeting}<span class="wave ml-1 text-[0.75em]" aria-hidden="true">👋🏻</span>
+      </span>
+      <span class="block text-neutral-400 dark:text-neutral-600">{profile.tagline}</span>
+    </h1>
+
+    <p
+      class="animate mt-4 max-w-[560px] text-[15px] lg:max-w-[500px] text-neutral-600 sm:mt-7 sm:text-lg dark:text-neutral-400"
+    >
+      {profile.intro[0]}
+    </p>
+
+    <div class="animate mt-7 flex w-fit flex-wrap gap-2 sm:mt-9">
+      <a href="/projects" class="group btn btn-primary">
+        View projects
+        <ArrowIcon class="-mr-1 size-4" />
+      </a>
+      <a href="/#lets-connect" class="btn btn-secondary">
+        <Icon name="mail" />
+        Get in touch
+      </a>
+    </div>
+    </div>
+    <Portrait
+      avoid="[data-hero-text] > *"
+      class="absolute right-[calc(var(--portrait-w)*-0.5)] bottom-0 text-neutral-300 lg:right-[calc(var(--portrait-w)*-0.08)] lg:text-neutral-700 dark:text-neutral-700 lg:dark:text-neutral-300"
+    />
+  </div>
+
+  <div class="animate relative px-(--gutter)">
+    <Divider />
+    <!-- 2×2 on phones, one row of four from `sm`; the 1px gaps over a
+         line-coloured background draw the inner hairlines. -->
+    <dl class="bleed grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
+      {
+        facts.map((fact) => (
+          <div class="flex flex-col bg-page px-(--gutter) pt-5 pb-4 sm:pt-8 sm:pb-7">
+            <dd class="order-1 flex items-baseline gap-1 font-display text-[40px] leading-none font-medium tracking-[-0.04em] text-neutral-950 tabular-nums sm:text-[56px] dark:text-neutral-50">
+              {fact.value}
+              {fact.unit && (
+                <span class="text-base font-normal tracking-normal text-neutral-500 sm:text-lg">{fact.unit}</span>
+              )}
+            </dd>
+            <dt class="order-2 mt-3 text-[13px] font-medium text-neutral-950 sm:mt-5 sm:text-sm dark:text-neutral-50">
+              {fact.label}
+            </dt>
+            <dd class="order-3 mt-1 text-xs text-neutral-500 sm:text-[13px]">{fact.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
