@@ -1,0 +1,41 @@
+---
+import type { Post } from "../../types";
+import { formatDate } from "../../utils/date";
+import ArrowIcon from "../ui/ArrowIcon.astro";
+import AsciiField from "../ui/AsciiField.astro";
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<!-- Table-like rows spanning rail to rail: date | title + summary | arrow. -->
+<ul class="bleed divide-y divide-line border-t border-line">
+  {
+    posts.map((post, i) => (
+      <li>
+        <a
+          href={`/blog/${post.slug}`}
+          class:list={[
+            "group rail-row isolate grid items-baseline gap-x-6 gap-y-1.5 px-(--gutter) py-5 sm:py-6 sm:grid-cols-[160px_1fr_auto]",
+            i === posts.length - 1 && "edge-last",
+          ]}
+        >
+          <AsciiField hover bias="right" fade="edges" seed={i + 1} />
+          <time class="meta" datetime={post.pubDate}>
+            {formatDate(post.pubDate)}
+          </time>
+          <div class="min-w-0">
+            <h3 class="font-display text-base leading-6 font-medium sm:text-lg sm:leading-7 tracking-[-0.01em]">
+              {post.title}
+            </h3>
+            <p class="mt-1 line-clamp-2 text-sm">{post.description}</p>
+          </div>
+          <ArrowIcon class="hidden self-center text-neutral-400 transition-colors duration-300 group-hover:text-neutral-950 sm:block dark:group-hover:text-neutral-50" />
+        </a>
+      </li>
+    ))
+  }
+</ul>

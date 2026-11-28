@@ -1,7 +1,7 @@
 ---
-import ProjectCard from "../../components/projects/ProjectCard.astro";
-import PageHeader from "../../components/ui/PageHeader.astro";
+import ProjectGrid from "../../components/projects/ProjectGrid.astro";
 import Container from "../../components/ui/Container.astro";
+import PageHero from "../../components/ui/PageHero.astro";
 import { getProjects } from "../../data/projects";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -13,17 +13,13 @@ const projects = await getProjects();
   description="Selected projects by Gus Jabung Al Fiansyah."
 >
   <Container>
-    <div class="space-y-10">
-      <PageHeader title="Projects" />
-      <ul class="animate flex flex-col gap-4">
-        {
-          projects.map((project) => (
-            <li>
-              <ProjectCard project={project} />
-            </li>
-          ))
-        }
-      </ul>
+    <PageHero
+      title="Projects"
+      eyebrow={`${projects.length} projects`}
+      description="Production systems I've designed, built and shipped."
+    />
+    <div class="animate">
+      <ProjectGrid projects={projects} />
     </div>
   </Container>
 </BaseLayout>

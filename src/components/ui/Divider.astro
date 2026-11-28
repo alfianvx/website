@@ -1,0 +1,16 @@
+---
+/**
+ * Full-bleed horizontal line with "+" marks where it crosses the two
+ * vertical rails. Must be placed inside <Container>.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["divider", className]} aria-hidden="true">
+  <span class="cross"></span>
+  <span class="cross"></span>
+</div>

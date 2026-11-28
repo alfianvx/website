@@ -1,0 +1,42 @@
+---
+import type { WorkExperience } from "../../types";
+
+interface Props {
+  experiences: WorkExperience[];
+  /** Render the full bullet list (used on the /work page). */
+  showHighlights?: boolean;
+}
+
+const { experiences, showHighlights = false } = Astro.props;
+---
+
+<!-- Rows spanning rail to rail: period | company, role, highlights. -->
+<ol class="bleed divide-y divide-line border-t border-line">
+  {
+    experiences.map(({ company, role, period, highlights }, index) => (
+      <li
+        class:list={[
+          "rail-row grid gap-x-6 gap-y-2 px-(--gutter) py-5 sm:py-7 sm:grid-cols-[160px_1fr]",
+          index === experiences.length - 1 && "edge-last",
+        ]}
+      >
+        <div class="meta pt-1.5 whitespace-nowrap">{period}</div>
+        <div class="min-w-0">
+          <h3 class="font-display text-base leading-6 font-medium sm:text-lg sm:leading-7 tracking-[-0.01em]">
+            {company}
+          </h3>
+          <p class="text-sm">{role}</p>
+          {showHighlights && highlights.length > 0 && (
+            <ul class="mt-4 space-y-2 text-sm">
+              {highlights.map((highlight) => (
+                <li class="relative pl-5 before:absolute before:top-[0.6em] before:left-0 before:h-px before:w-2.5 before:bg-neutral-400">
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>

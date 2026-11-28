@@ -5,12 +5,58 @@
    `dark` on <html> (light / dark / system, persisted in localStorage). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Register the Figtree family (configured in astro.config.mjs and
-   emitted into the page head by <Font />) as the site-wide font. `inline` is
-   required so utilities resolve to var(--font-figtree) at usage sites. */
+/* Fonts are configured in astro.config.mjs and emitted by <Font />.
+     font-sans    → Inter (body)
+     font-display → Bricolage Grotesque (headings)
+     font-mono    → IBM Plex Mono (labels, dates, code) */
 @theme inline {
-  --font-sans: var(--font-figtree);
-  --font-serif: var(--font-figtree);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-bricolage);
+  --font-mono: var(--font-plex-mono);
+
+  /* Hairline color for every rail, divider and border. */
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  /* Tinted surface (bands, hover rows, code panels). */
+  --color-surface: var(--surface);
+  --color-page: var(--page);
+}
+
+:root {
+  --page: #ffffff;
+  --surface: var(--color-neutral-100);
+  --line: var(--color-neutral-200);
+  --line-strong: var(--color-neutral-950);
+  --cross: var(--color-neutral-400);
+  /* Horizontal inset of the rails on narrow screens. */
+  --rail-inset: 0.5rem;
+  /* Width of the content column, rails included. */
+  --frame-width: 40rem;
+  /* Inner horizontal padding of the column. */
+  --gutter: 1rem;
+  /* Width available for the column between the rail insets. */
+  --frame-fit: calc(100vw - 2 * var(--rail-inset));
+}
+
+html.dark {
+  --page: var(--color-neutral-950);
+  --surface: var(--color-neutral-900);
+  --line: var(--color-neutral-800);
+  --line-strong: var(--color-neutral-50);
+  --cross: var(--color-neutral-600);
+}
+
+@media (width >= 40rem) {
+  :root {
+    --rail-inset: 0px;
+    --gutter: 2rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --frame-width: 56rem;
+  }
 }
 
 @layer base {
@@ -24,52 +70,37 @@
   }
 
   body {
-    @apply flex min-h-svh flex-col bg-stone-100 text-black/50 antialiased dark:bg-stone-900 dark:text-white/75;
+    @apply flex min-h-svh flex-col overflow-x-clip bg-page font-sans text-sm leading-relaxed sm:text-[15px] text-neutral-600 antialiased dark:text-neutral-400;
   }
 
-  /* Fixed, translucent site header — content scrolls underneath it.
-     Scoped to the direct child of <body> so nested <header> elements (e.g.
-     inside an article) stay in the normal flow. Values mirror the
-     reference: stone-100 at 75% (dark: stone-900 at 25%) + blur(4px),
-     with saturate(2) like the reference's header filter. */
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-neutral-950 dark:text-neutral-50;
+  }
+
+  ::selection {
+    @apply bg-neutral-950 text-white dark:bg-neutral-50 dark:text-neutral-950;
+  }
+
+  /* Fixed site header — content scrolls underneath it. Scoped to the
+     direct child of <body> so nested <header> elements stay in flow. */
   body > header {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    inset: 0 0 auto;
     z-index: 50;
-    padding-block: 1.25rem;
-    background-color: rgb(245 245 244 / 0.75);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    filter: saturate(2);
-  }
-
-  html.dark body > header {
-    /* Opaque — identical to the dark page background (stone-900). The
-       reference's saturate/blur are disabled here: with an opaque
-       background they only tint the header away from the page color. */
-    background-color: rgb(28 25 23);
-    filter: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 
   main {
-    @apply flex-1 py-32;
-  }
-
-  footer {
-    @apply py-5 text-sm;
+    @apply relative z-[1] flex-1 pt-16;
   }
 
   /* Keep anchor targets clear of the fixed header. */
   section[id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 4rem;
   }
 
-  /* Hide scrollbars site-wide — wheel, touch and keyboard scrolling still
-     work exactly as before. */
+  /* Hide scrollbars site-wide — scrolling still works. */
   * {
     scrollbar-width: none;
   }
@@ -78,52 +109,54 @@
     display: none;
   }
 
-  /* Article prose reads in the site font, like a reading blog. */
-  .prose
-    :is(p, h1, h2, h3, h4, h5, h6, li, blockquote):not(
-      :where([class~="not-prose"], [class~="not-prose"] *)
-    ) {
-    font-family: var(--font-figtree);
+  .prose {
+    --tw-prose-body: var(--color-neutral-600);
+    --tw-prose-headings: var(--color-neutral-950);
+    --tw-prose-bold: var(--color-neutral-950);
+    --tw-prose-links: var(--color-neutral-950);
+    --tw-prose-invert-body: var(--color-neutral-400);
+    --tw-prose-invert-headings: var(--color-neutral-50);
+    --tw-prose-invert-bold: var(--color-neutral-50);
+    --tw-prose-invert-links: var(--color-neutral-50);
+    font-size: 15px;
+    line-height: 1.75;
   }
 
-  /* In-content links behave like the reference: current-color text with a
-     faint underline that darkens on hover (and inverts in dark mode). */
+  @media (width >= 40rem) {
+    .prose {
+      font-size: 16px;
+      line-height: 1.8;
+    }
+  }
+
+  .prose :is(h1, h2, h3, h4):not(:where([class~="not-prose"] *)) {
+    font-family: var(--font-bricolage);
+    letter-spacing: -0.02em;
+  }
+
   .prose a {
-    @apply text-current decoration-black/15 underline-offset-2 transition-colors duration-300 ease-in-out hover:text-black hover:decoration-black/25 dark:decoration-white/30 dark:hover:text-white dark:hover:decoration-white/50;
+    @apply decoration-line underline-offset-4 transition-colors duration-300 hover:decoration-line-strong;
   }
 
-  /* Staggered entry animation — every `.animate` element fades up, all
-     triggered on load (see the `animate()` helper in BaseLayout): one
-     element every 30ms, each reveal taking 0.2s — the page reads as
-     appearing in one quick cascade instead of making users wait. */
+  /* Staggered entry animation (see `animate()` in BaseLayout). */
   .animate {
     opacity: 0;
     transform: translateY(0.75rem);
     transition: all 0.2s cubic-bezier(0, 0, 0.2, 1);
   }
 
+  /* End on `transform: none` (not translateY(0)): a leftover transform
+     would make every section its own stacking context, and the next
+     section would then paint over the "+" marks of the divider above. */
   .animate.show {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 
-  /* Hand-wave for the greeting emoji — pivots near the bottom like a real
-     wrist wave: three swings, then a rest, on a loop. */
   .wave {
     display: inline-block;
     transform-origin: 70% 70%;
     animation: wave-hand 2.4s ease-in-out infinite;
-  }
-
-  /* "Back to top" only appears once the page is scrolled. */
-  html #back-to-top {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  html.scrolled #back-to-top {
-    opacity: 1;
-    pointer-events: auto;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -136,6 +169,230 @@
     .wave {
       animation: none;
     }
+  }
+}
+
+@layer components {
+  /* ── Frame ────────────────────────────────────────────────────────── */
+
+  /* Two vertical rails framing the content column, full page height. */
+  .rails {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .rails > div {
+    height: 100%;
+    width: min(var(--frame-width), var(--frame-fit));
+    margin-inline: auto;
+    border-inline: 1px solid var(--line);
+  }
+
+  /* Content column, aligned to the rails. */
+  .frame {
+    position: relative;
+    width: min(var(--frame-width), var(--frame-fit));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Pull a block out to the rails (cancels the column padding). */
+  .bleed {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  /* Full-bleed horizontal rule with "+" marks on the rails. */
+  .divider {
+    position: relative;
+    height: 1px;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .divider::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 1px;
+    transform: translateX(-50%);
+    background: var(--line);
+  }
+
+  /* "+" marks: drawn above everything around them (hover fills, tinted
+     bands) and tinted one step darker than the hairlines so they read as
+     part of the same line work. Neighbouring hover states darken them —
+     see the `:has()` rules below. */
+  .divider > .cross {
+    position: absolute;
+    top: 0;
+    z-index: 10;
+    width: 9px;
+    height: 9px;
+    /* 9px box shifted by 4px so its 1px strokes land exactly on the
+       rail (vertical) and the divider (horizontal). */
+    transform: translate(-4px, -4px);
+    color: var(--cross);
+    transition: color 0.3s ease-in-out;
+    pointer-events: none;
+  }
+
+  .divider > .cross:first-child {
+    left: 0;
+  }
+
+  .divider > .cross:last-child {
+    left: calc(100% - 1px);
+  }
+
+  .divider > .cross::before,
+  .divider > .cross::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+  }
+
+  .divider > .cross::before {
+    left: 4px;
+    width: 1px;
+    height: 100%;
+  }
+
+  .divider > .cross::after {
+    top: 4px;
+    width: 100%;
+    height: 1px;
+  }
+
+  /* A hovered row/card whose bottom edge sits on a divider lights up that
+     divider's "+" marks, so the hover line and the corner read as one
+     stroke. Mark such elements with `.edge-last` (always touching) or
+     `.edge-last-sm` (touching from the `sm` breakpoint up, e.g. the
+     second-to-last cell of a two-column grid). The divider is either the
+     first child of the next <section>, or the footer's first divider when
+     the element ends the page. */
+  section:has(.edge-last:hover) + section > .divider > .cross,
+  main:has(> .frame > :last-child .edge-last:hover)
+    + footer
+    .frame
+    > .divider:first-child
+    > .cross {
+    color: var(--line-strong);
+  }
+
+  @media (width >= 40rem) {
+    section:has(.edge-last-sm:hover) + section > .divider > .cross,
+    main:has(> .frame > :last-child .edge-last-sm:hover)
+      + footer
+      .frame
+      > .divider:first-child
+      > .cross {
+      color: var(--line-strong);
+    }
+  }
+
+  /* ── Patterns ─────────────────────────────────────────────────────── */
+
+  .fade-down {
+    mask-image: linear-gradient(to bottom, black 30%, transparent);
+  }
+
+  .fade-up {
+    mask-image: linear-gradient(to top, black 30%, transparent);
+  }
+
+  /* Fades out on all four sides — for fields floating in a block. */
+  .fade-edges {
+    mask-image:
+      linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+      linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+    mask-composite: intersect;
+  }
+
+  /* ── Type ─────────────────────────────────────────────────────────── */
+
+  /* Small muted eyebrow above headings. */
+  .label {
+    @apply text-sm text-neutral-500;
+  }
+
+  /* Monospace metadata — reserved for dates, periods and numbering. */
+  .meta {
+    @apply font-mono text-xs text-neutral-500 tabular-nums;
+  }
+
+  .heading-xl {
+    @apply font-display text-[32px] leading-[36px] font-medium tracking-[-0.035em] sm:text-[56px] sm:leading-[60px];
+  }
+
+  .heading-lg {
+    @apply font-display text-2xl leading-[30px] font-medium tracking-[-0.03em] sm:text-[36px] sm:leading-[44px];
+  }
+
+  /* ── Controls ─────────────────────────────────────────────────────── */
+
+  /* Mobile-first sizes: 36px / 13px on phones, 40px / 14px from `sm`. */
+  .btn {
+    @apply inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-none px-3.5 text-[13px] font-medium sm:h-10 sm:px-4 sm:text-sm whitespace-nowrap transition-colors duration-150 ease-in-out select-none motion-reduce:transition-none;
+  }
+
+  .btn:focus-visible {
+    @apply outline-1 outline-offset-2 outline-neutral-950 dark:outline-neutral-50;
+  }
+
+  /* 28px on phones, 32px from `sm`. */
+  .btn-sm {
+    @apply h-7 gap-1 px-2.5 sm:h-8 sm:px-3;
+  }
+
+  .btn-icon {
+    @apply size-7 px-0 sm:size-8 sm:px-0;
+  }
+
+  .btn-primary {
+    @apply bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-neutral-50 dark:text-neutral-950 dark:hover:bg-neutral-200;
+  }
+
+  .btn-secondary {
+    @apply border border-line bg-page text-neutral-950 hover:border-neutral-300 hover:bg-surface dark:text-neutral-50 dark:hover:border-neutral-700;
+  }
+
+  .btn-ghost {
+    @apply font-normal text-neutral-600 hover:bg-surface hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-50;
+  }
+
+  /* Small label under an icon button, shown on hover / keyboard focus of
+     the nearest `.group` (which must be `relative`). Hidden from
+     assistive tech — the button carries its own aria-label. */
+  .tooltip {
+    @apply pointer-events-none absolute top-full left-1/2 z-20 mt-2 -translate-x-1/2 translate-y-1 bg-neutral-950 px-2 py-1 font-sans text-xs font-medium whitespace-nowrap text-white capitalize opacity-0 transition duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none dark:bg-neutral-50 dark:text-neutral-950;
+  }
+
+  .chip {
+    @apply inline-flex h-6 items-center border border-line bg-page px-2 font-mono text-[11px] text-neutral-600 dark:text-neutral-400;
+  }
+
+  /* Row with a left rail that a dark line draws down on hover. */
+  .rail-row {
+    @apply relative transition-colors duration-300 hover:bg-surface/60;
+  }
+
+  .rail-row::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 1px;
+    background: var(--line-strong);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .rail-row:hover::before {
+    transform: scaleY(1);
   }
 }
 
@@ -158,3 +415,4 @@
     transform: rotate(-6deg);
   }
 }
+

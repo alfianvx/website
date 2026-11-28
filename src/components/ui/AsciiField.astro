@@ -1,0 +1,156 @@
+---
+import { asciiFrame, type AsciiBias } from "../../utils/ascii";
+
+interface Props {
+  /** Where the field is densest. */
+  bias?: AsciiBias;
+  /** Edge fade: toward the bottom, toward the top, all edges, or none. */
+  fade?: "down" | "up" | "edges" | "none";
+  /** Varies the pattern between fields on the same page. */
+  seed?: number;
+  /**
+   * Hover mode: hidden until the nearest `.group` ancestor is hovered or
+   * keyboard-focused, and only animated while it is. The host should be
+   * `relative isolate` — the field sits at z-index −1 inside it, behind
+   * the host's text but above its background.
+   */
+  hover?: boolean;
+  class?: string;
+}
+
+const {
+  bias = "right",
+  fade = "down",
+  seed = 0,
+  hover = false,
+  class: className = "absolute inset-0",
+} = Astro.props;
+
+// First frame rendered at build time, generously sized; the client script
+// re-fits it to the element and animates it. Hover fields start hidden, so
+// they skip it to keep the HTML small (the script draws them on load).
+const initial = hover ? "" : asciiFrame(140, 40, 0, { bias, seed });
+const fadeClass = {
+  down: "fade-down",
+  up: "fade-up",
+  edges: "fade-edges",
+  none: "",
+}[fade];
+---
+
+<pre
+  data-ascii-field
+  data-bias={bias}
+  data-seed={seed}
+  data-ascii-hover={hover ? "" : undefined}
+  aria-hidden="true"
+  class:list={[
+    "pointer-events-none m-0 overflow-hidden font-mono text-[11px] leading-[14px] whitespace-pre text-neutral-300 select-none dark:text-neutral-700",
+    hover &&
+      "-z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none",
+    fadeClass,
+    className,
+  ]}>{initial}</pre>
+
+<script>
+  import { asciiFrame, type AsciiBias } from "../../utils/ascii";
+
+  const FPS = 15;
+  const STEP = 0.04;
+  const LINE_HEIGHT = 14;
+  // IBM Plex Mono advances 0.6em per character.
+  const CHAR_WIDTH = 11 * 0.6;
+
+  type Field = {
+    cols: number;
+    rows: number;
+    bias: AsciiBias;
+    seed: number;
+    /** Hover-mode host; the field only animates while it's active. */
+    host: HTMLElement | null;
+  };
+
+  let stopCurrent: (() => void) | null = null;
+
+  function start() {
+    stopCurrent?.();
+    const elements = [...document.querySelectorAll<HTMLElement>("[data-ascii-field]")];
+    if (elements.length === 0) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fields = new Map<HTMLElement, Field>();
+    const visible = new Set<HTMLElement>();
+    let t = 0;
+    let raf = 0;
+    let last = 0;
+
+    const fit = (el: HTMLElement) => {
+      fields.set(el, {
+        cols: Math.ceil(el.clientWidth / CHAR_WIDTH) + 1,
+        rows: Math.ceil(el.clientHeight / LINE_HEIGHT) + 1,
+        bias: (el.dataset.bias as AsciiBias) ?? "right",
+        seed: Number(el.dataset.seed ?? 0),
+        host:
+          el.dataset.asciiHover !== undefined
+            ? el.closest<HTMLElement>(".group")
+            : null,
+      });
+    };
+    const draw = (el: HTMLElement) => {
+      const field = fields.get(el);
+      if (field) el.textContent = asciiFrame(field.cols, field.rows, t, field);
+    };
+
+    const resize = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        fit(el);
+        draw(el);
+      }
+    });
+    const intersect = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        if (entry.isIntersecting) visible.add(el);
+        else visible.delete(el);
+      }
+    });
+    elements.forEach((el) => {
+      fit(el);
+      draw(el);
+      resize.observe(el);
+      intersect.observe(el);
+    });
+
+    // A hover-mode field is active only while its host is hovered or
+    // keyboard-focused; regular fields are always active.
+    const active = (el: HTMLElement) => {
+      const host = fields.get(el)?.host;
+      return !host || host.matches(":hover, :focus-visible");
+    };
+
+    // One shared loop for every field; only on-screen, active fields are
+    // redrawn.
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      if (document.hidden || visible.size === 0) return;
+      if (now - last < 1000 / FPS) return;
+      last = now;
+      t += STEP;
+      visible.forEach((el) => {
+        if (active(el)) draw(el);
+      });
+    };
+    if (!reduced) raf = requestAnimationFrame(tick);
+
+    stopCurrent = () => {
+      cancelAnimationFrame(raf);
+      resize.disconnect();
+      intersect.disconnect();
+    };
+  }
+
+  // Re-run after every view-transition swap; the previous page's loop is
+  // stopped first.
+  document.addEventListener("astro:page-load", start);
+</script>

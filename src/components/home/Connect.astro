@@ -1,36 +1,48 @@
 ---
-import TextLink from "../ui/TextLink.astro";
-import Section from "../ui/Section.astro";
 import { connectMessage, profile, socialLinks } from "../../data/site";
+import AsciiField from "../ui/AsciiField.astro";
+import Divider from "../ui/Divider.astro";
+
+const email = socialLinks.find((link) => link.href.startsWith("mailto:"));
+const others = socialLinks.filter((link) => link !== email);
 ---
 
-<Section id="lets-connect" title="Let's Connect" class="space-y-4">
-  <article class="prose max-w-none dark:prose-invert">
-    <p>{connectMessage}</p>
-  </article>
-  <ul class="flex flex-wrap gap-2">
-    {
-      socialLinks.map((link, index) => {
-        const isEmail = link.href.startsWith("mailto:");
-        return (
-          <li class={isEmail ? "line-clamp-1" : "flex gap-x-2 text-nowrap"}>
-            <TextLink
+<section id="lets-connect" class="animate">
+  <Divider />
+  <div class="grid gap-6 py-12 sm:grid-cols-[220px_1fr] sm:gap-10 sm:py-20">
+    <div class="space-y-2">
+      <p class="label">Contact</p>
+      <h2 class="heading-lg">Let's talk</h2>
+    </div>
+    <div class="space-y-6 sm:pt-8">
+      <p class="max-w-md text-[15px] sm:text-base">{connectMessage}</p>
+      <div class="flex flex-wrap gap-2">
+        {
+          email && (
+            <a href={email.href} aria-label={`Email ${profile.name}`} class="btn btn-primary">
+              Send an email
+            </a>
+          )
+        }
+        {
+          others.map((link) => (
+            <a
               href={link.href}
-              external={!isEmail}
-              ariaLabel={
-                isEmail
-                  ? `Email ${profile.name}`
-                  : `${profile.name} on ${link.label}`
-              }
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${profile.name} on ${link.label}`}
+              class="btn btn-secondary"
             >
               {link.label}
-            </TextLink>
-            {index < socialLinks.length - 1 && (
-              <span aria-hidden="true">/</span>
-            )}
-          </li>
-        );
-      })
-    }
-  </ul>
-</Section>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <!-- Closing strip: the hero's ASCII field, mirrored to rise from the
+       bottom of the page into the footer divider. -->
+  <div class="relative bleed h-28 sm:h-36">
+    <AsciiField bias="center" fade="up" seed={5} />
+  </div>
+</section>

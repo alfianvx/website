@@ -1,6 +1,8 @@
 ---
 import BackLink from "../../components/ui/BackLink.astro";
 import Container from "../../components/ui/Container.astro";
+import Divider from "../../components/ui/Divider.astro";
+import PageHero from "../../components/ui/PageHero.astro";
 import TechTags from "../../components/ui/TechTags.astro";
 import { getProjects } from "../../data/projects";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -19,43 +21,70 @@ interface Props {
 }
 
 const { project } = Astro.props;
+
+const meta = [
+  { label: "Role", value: project.role },
+  { label: "Year", value: project.period },
+  { label: "Stack", value: `${project.tech.length} technologies` },
+];
 ---
 
 <BaseLayout title={project.title} description={project.description}>
   <Container>
-    <div class="animate">
-      <BackLink href="/projects" label="Back to projects" />
-    </div>
-    <div class="my-10 space-y-1">
-      <div class="animate flex items-center gap-1.5">
-        <div class="text-sm">{project.role}</div>
-        <span aria-hidden="true">•</span>
-        <div class="text-sm">{project.period}</div>
+    <PageHero
+      title={project.title}
+      eyebrow={project.period}
+      description={project.description}
+    >
+      <div class="animate mt-8">
+        <BackLink href="/projects" label="All projects" />
       </div>
-      <h1 class="animate text-2xl font-semibold text-black dark:text-white">
-        {project.title}
-      </h1>
-    </div>
-    <article class="animate space-y-6">
-      <div class="prose max-w-none dark:prose-invert">
-        <p>{project.description}</p>
+    </PageHero>
+    <Divider />
+    <dl class="animate bleed grid sm:grid-cols-3">
+      {
+        meta.map((item, i) => (
+          <div
+            class:list={[
+              "space-y-2 border-line px-(--gutter) py-6",
+              i < meta.length - 1 && "border-b sm:border-b-0 sm:border-r",
+            ]}
+          >
+            <dt class="label">{item.label}</dt>
+            <dd class="text-sm font-medium text-neutral-950 dark:text-neutral-50">
+              {item.value}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <section class="animate">
+      <Divider />
+      <div class="pt-12 pb-6 sm:pt-14">
+        <h2 class="heading-lg">Highlights</h2>
       </div>
-      <section class="space-y-2">
-        <h2 class="text-sm font-semibold text-black dark:text-white">
-          Highlights
-        </h2>
-        <ul class="list-disc space-y-1 pl-5 text-sm">
-          {
-            project.highlights.map((highlight) => <li>{highlight}</li>)
-          }
-        </ul>
-      </section>
-      <section class="space-y-2">
-        <h2 class="text-sm font-semibold text-black dark:text-white">
-          Tech stack
-        </h2>
+      <ol class="bleed divide-y divide-line border-t border-line">
+        {
+          project.highlights.map((highlight, i) => (
+            <li
+              class:list={[
+                "rail-row grid gap-x-6 gap-y-1 px-(--gutter) py-5 sm:grid-cols-[48px_1fr]",
+                i === project.highlights.length - 1 && "edge-last",
+              ]}
+            >
+              <span class="meta pt-1">{String(i + 1).padStart(2, "0")}</span>
+              <p>{highlight}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+    <section class="animate">
+      <Divider />
+      <div class="space-y-5 py-12 sm:py-14">
+        <h2 class="heading-lg">Tech stack</h2>
         <TechTags items={project.tech} />
-      </section>
-    </article>
+      </div>
+    </section>
   </Container>
 </BaseLayout>

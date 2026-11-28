@@ -7,15 +7,12 @@ interface Props {
 const { href, label = "Back" } = Astro.props;
 ---
 
-<a
-  href={href}
-  class="group relative flex w-fit flex-nowrap rounded border border-black/15 py-1.5 pr-3 pl-7 text-sm transition-colors duration-300 ease-in-out hover:bg-black/5 hover:text-black dark:border-white/20 dark:hover:bg-white/5 dark:hover:text-white"
->
+<a href={href} class="group btn btn-secondary btn-sm w-fit pl-2">
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
     aria-hidden="true"
-    class="absolute top-1/2 left-2 size-4 -translate-y-1/2 fill-none stroke-2 stroke-current"
+    class="size-4 fill-none stroke-2 stroke-current"
   >
     <line
       x1="5"

@@ -1,0 +1,39 @@
+---
+import type { Project } from "../../types";
+import AsciiField from "../ui/AsciiField.astro";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+
+// Cells share borders like a bento grid: 1 column on mobile, 2 from `sm`.
+// An odd count gets one empty cell so the grid closes as a rectangle.
+const n = projects.length + (projects.length % 2);
+const borders = (i: number) => [
+  "border-line",
+  i < n - 1 && "border-b",
+  i >= n - 2 && "sm:border-b-0",
+  i % 2 === 0 && "sm:border-r",
+  // Bottom-row cells sit on the divider below (see `.edge-last` in CSS).
+  i === n - 1 && "edge-last",
+  i === n - 2 && "edge-last-sm",
+];
+---
+
+<div class="bleed grid border-t border-line sm:grid-cols-2">
+  {
+    projects.map((project, i) => (
+      <ProjectCard project={project} class:list={borders(i)} />
+    ))
+  }
+  {
+    projects.length % 2 === 1 && (
+      <div class:list={["relative hidden sm:block", borders(n - 1)]} aria-hidden="true">
+        <AsciiField bias="none" fade="edges" seed={3} />
+      </div>
+    )
+  }
+</div>

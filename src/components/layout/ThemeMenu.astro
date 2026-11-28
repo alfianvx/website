@@ -1,0 +1,135 @@
+---
+/**
+ * Icon-only theme dropdown. The trigger shows the icon of the current
+ * choice; the menu (opening upward, since it lives in the footer) lists
+ * light / dark / system. The option buttons keep the `*-theme-button` ids
+ * that BaseLayout's theme script binds to — this component only handles
+ * opening, closing and showing the current choice.
+ */
+const iconClass = "size-4 fill-none stroke-current stroke-[1.5]";
+const options = [
+  { id: "light", label: "Light theme" },
+  { id: "dark", label: "Dark theme" },
+  { id: "system", label: "System theme" },
+] as const;
+---
+
+<div class="group/theme relative" data-theme-menu data-current="system">
+  <button
+    type="button"
+    data-theme-trigger
+    aria-label="Change theme"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="theme-options"
+    class="btn btn-ghost btn-sm btn-icon aria-expanded:bg-surface aria-expanded:text-neutral-950 dark:aria-expanded:text-neutral-50"
+  >
+    {
+      options.map((option) => (
+        <span
+          class:list={[
+            "hidden",
+            option.id === "light" && "group-data-[current=light]/theme:block",
+            option.id === "dark" && "group-data-[current=dark]/theme:block",
+            option.id === "system" && "group-data-[current=system]/theme:block",
+          ]}
+        >
+          {option.id === "light" && <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class={iconClass} stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>}
+          {option.id === "dark" && <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class={iconClass} stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>}
+          {option.id === "system" && <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class={iconClass} stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>}
+        </span>
+      ))
+    }
+  </button>
+  <div
+    id="theme-options"
+    data-theme-options
+    hidden
+    class="absolute right-0 bottom-full z-20 mb-2 flex flex-col gap-0.5 border border-line bg-page p-0.5 shadow-[0_8px_16px_-8px_rgba(0,0,0,0.15)]"
+  >
+    {
+      options.map((option) => (
+        <button
+          type="button"
+          id={`${option.id}-theme-button`}
+          data-theme-option={option.id}
+          aria-label={option.label}
+          title={option.label}
+          class:list={[
+            "btn btn-ghost btn-sm btn-icon",
+            option.id === "light" && "group-data-[current=light]/theme:bg-surface group-data-[current=light]/theme:text-neutral-950 dark:group-data-[current=light]/theme:text-neutral-50",
+            option.id === "dark" && "group-data-[current=dark]/theme:bg-surface group-data-[current=dark]/theme:text-neutral-950 dark:group-data-[current=dark]/theme:text-neutral-50",
+            option.id === "system" && "group-data-[current=system]/theme:bg-surface group-data-[current=system]/theme:text-neutral-950 dark:group-data-[current=system]/theme:text-neutral-50",
+          ]}
+        >
+          {option.id === "light" && <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class={iconClass} stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>}
+          {option.id === "dark" && <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class={iconClass} stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>}
+          {option.id === "system" && <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class={iconClass} stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const getMenu = () =>
+    document.querySelector<HTMLElement>("[data-theme-menu]");
+
+  function setOpen(open: boolean) {
+    const root = getMenu();
+    const trigger = root?.querySelector<HTMLElement>("[data-theme-trigger]");
+    const options = root?.querySelector<HTMLElement>("[data-theme-options]");
+    if (!root || !trigger || !options) return;
+    options.hidden = !open;
+    trigger.setAttribute("aria-expanded", String(open));
+  }
+
+  // Mirror the stored choice ("light" | "dark" | "system"; unset = system)
+  // onto the wrapper so CSS shows the matching icon.
+  function syncCurrent() {
+    const root = getMenu();
+    if (root) root.dataset.current = localStorage.theme ?? "system";
+  }
+
+  function initThemeMenu() {
+    const root = getMenu();
+    if (!root) return;
+    syncCurrent();
+    setOpen(false);
+
+    const trigger = root.querySelector<HTMLElement>("[data-theme-trigger]")!;
+    trigger.onclick = () =>
+      setOpen(trigger.getAttribute("aria-expanded") !== "true");
+
+    root.querySelectorAll<HTMLElement>("[data-theme-option]").forEach((option) => {
+      // BaseLayout's own click listener stores the choice; read it back
+      // on the next tick, then close and return focus to the trigger.
+      option.onclick = () =>
+        setTimeout(() => {
+          syncCurrent();
+          setOpen(false);
+          trigger.focus();
+        });
+    });
+  }
+
+  // Close on outside click or Escape. Registered once — the module runs a
+  // single time even across view-transition swaps.
+  document.addEventListener("click", (event) => {
+    const root = getMenu();
+    if (root && !root.contains(event.target as Node)) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const root = getMenu();
+    const expanded = root
+      ?.querySelector("[data-theme-trigger]")
+      ?.getAttribute("aria-expanded");
+    if (expanded === "true") {
+      setOpen(false);
+      root?.querySelector<HTMLElement>("[data-theme-trigger]")?.focus();
+    }
+  });
+
+  document.addEventListener("astro:page-load", initThemeMenu);
+</script>

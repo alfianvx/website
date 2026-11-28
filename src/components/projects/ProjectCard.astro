@@ -1,16 +1,38 @@
 ---
 import type { Project } from "../../types";
-import CardLink from "../ui/CardLink.astro";
+import AsciiField from "../ui/AsciiField.astro";
 
 interface Props {
   project: Project;
+  class?: string;
 }
 
-const { project } = Astro.props;
+const { project, class: className = "" } = Astro.props;
 ---
 
-<CardLink
+<a
   href={`/projects/${project.slug}`}
-  title={project.title}
-  description={project.description}
-/>
+  class:list={[
+    "group relative isolate flex flex-col p-(--gutter) sm:min-h-[200px] transition-colors duration-300 hover:bg-surface/60",
+    className,
+  ]}
+>
+  <AsciiField hover bias="right" fade="edges" seed={project.slug.length} />
+  <div class="flex items-center justify-between">
+    <span class="meta">{project.period}</span>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      class="size-4 fill-none stroke-current stroke-2 text-neutral-400 transition duration-300 group-hover:translate-x-px group-hover:-translate-y-px group-hover:text-neutral-950 dark:group-hover:text-neutral-50"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M7 17 17 7M8 7h9v9"></path>
+    </svg>
+  </div>
+  <h3 class="mt-auto pt-6 font-display sm:pt-10 text-lg leading-6 sm:text-xl sm:leading-7 font-medium tracking-[-0.02em]">
+    {project.title}
+  </h3>
+  <p class="mt-2 line-clamp-2 text-sm">{project.description}</p>
+</a>

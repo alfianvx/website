@@ -1,0 +1,25 @@
+---
+import { profile } from "../../data/site";
+import AsciiField from "../ui/AsciiField.astro";
+import Divider from "../ui/Divider.astro";
+
+// The hero already uses the first intro paragraph; the rest go here.
+const [, ...paragraphs] = profile.intro;
+---
+
+<section class="animate">
+  <Divider />
+  <div class="grid gap-6 py-12 sm:grid-cols-[220px_1fr] sm:gap-10 sm:py-20">
+    <div class="flex flex-col gap-2">
+      <p class="label">About</p>
+      <h2 class="heading-lg">How I work</h2>
+      <!-- Fills the empty space under the heading on desktop. -->
+      <div class="relative mt-4 hidden min-h-32 flex-1 sm:block">
+        <AsciiField bias="none" fade="edges" seed={2} />
+      </div>
+    </div>
+    <div class="space-y-4 text-[15px] sm:pt-8 sm:text-base">
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</section>

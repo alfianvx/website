@@ -1,6 +1,8 @@
 ---
 import BackLink from "../../components/ui/BackLink.astro";
 import Container from "../../components/ui/Container.astro";
+import Divider from "../../components/ui/Divider.astro";
+import PageHero from "../../components/ui/PageHero.astro";
 import { getPosts } from "../../data/posts";
 import { profile } from "../../data/site";
 import { formatDate } from "../../utils/date";
@@ -43,22 +45,17 @@ const schema = {
 
 <BaseLayout title={post.title} description={post.description} schema={schema}>
   <Container>
-    <div class="animate">
-      <BackLink href="/blog" label="Back to blog" />
-    </div>
-    <div class="my-10 space-y-1">
-      <div class="animate flex items-center gap-1.5">
-        <div class="text-sm">
-          <time datetime={post.pubDate}>{formatDate(post.pubDate)}</time>
-        </div>
-        <span aria-hidden="true">•</span>
-        <div class="text-sm">{readingTimeOf(post)}</div>
+    <PageHero
+      title={post.title}
+      eyebrow={`${formatDate(post.pubDate)} · ${readingTimeOf(post)}`}
+      description={post.description}
+    >
+      <div class="animate mt-8">
+        <BackLink href="/blog" label="All posts" />
       </div>
-      <h1 class="animate text-2xl font-semibold text-black dark:text-white">
-        {post.title}
-      </h1>
-    </div>
-    <article class="animate prose max-w-none dark:prose-invert">
+    </PageHero>
+    <Divider />
+    <article class="animate prose max-w-[620px] py-14 sm:py-16 dark:prose-invert">
       {post.content.map((paragraph) => <p>{paragraph}</p>)}
     </article>
   </Container>

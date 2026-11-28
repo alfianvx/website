@@ -1,17 +1,31 @@
 ---
-import TextLink from "./TextLink.astro";
+import ArrowIcon from "./ArrowIcon.astro";
 
 interface Props {
   title: string;
-  /** Optional "See all ..." link on the right side of the heading. */
+  label?: string;
+  /** Optional "See all ..." link on the right side. */
   href?: string;
   linkLabel?: string;
 }
 
-const { title, href, linkLabel = "See all" } = Astro.props;
+const { title, label, href, linkLabel = "See all" } = Astro.props;
 ---
 
-<div class="flex flex-wrap items-center justify-between gap-y-2">
-  <h2 class="font-semibold text-black dark:text-white">{title}</h2>
-  {href && <TextLink href={href}>{linkLabel}</TextLink>}
+<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+  <div class="space-y-2">
+    {label && <p class="label">{label}</p>}
+    <h2 class="heading-lg">{title}</h2>
+  </div>
+  {
+    href && (
+      <a
+        href={href}
+        class="group flex items-center gap-1 text-sm font-medium text-neutral-950 dark:text-neutral-50"
+      >
+        {linkLabel}
+        <ArrowIcon class="size-4" />
+      </a>
+    )
+  }
 </div>

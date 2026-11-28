@@ -1,10 +1,11 @@
 ---
+import About from "../components/home/About.astro";
 import Connect from "../components/home/Connect.astro";
-import Intro from "../components/home/Intro.astro";
 import LatestPosts from "../components/home/LatestPosts.astro";
 import ProjectsPreview from "../components/home/ProjectsPreview.astro";
 import WorkPreview from "../components/home/WorkPreview.astro";
 import Container from "../components/ui/Container.astro";
+import PageHero from "../components/ui/PageHero.astro";
 import { getPosts } from "../data/posts";
 import { getProjects } from "../data/projects";
 import { profile } from "../data/site";
@@ -14,24 +15,27 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 const posts = await getPosts();
 const projects = await getProjects();
 const workExperience = await getWorkExperience();
-
-const latestPosts = posts.slice(0, 3);
-const recentWork = workExperience.slice(0, 2);
-const recentProjects = projects.slice(0, 3);
 ---
 
 <BaseLayout title="Home" description={profile.defaultDescription}>
   <Container>
-    <h1 class="animate font-semibold text-black dark:text-white">
-      {profile.greeting}
-      <span class="wave ml-1.5 text-base" aria-hidden="true">👋🏻</span>
-    </h1>
-    <div class="mt-5 space-y-16">
-      <Intro />
-      <Connect />
-      <LatestPosts posts={latestPosts} />
-      <WorkPreview experiences={recentWork} />
-      <ProjectsPreview projects={recentProjects} />
-    </div>
+    <PageHero
+      title={profile.greeting}
+      eyebrow={profile.role}
+      description={profile.intro[0]}
+    >
+      <Fragment slot="title">
+        {profile.greeting}
+        <span class="wave text-[0.8em]" aria-hidden="true">👋🏻</span>
+      </Fragment>
+      <div class="animate mt-8">
+        <a href="/projects" class="btn btn-primary">View projects</a>
+      </div>
+    </PageHero>
+    <About />
+    <ProjectsPreview projects={projects.slice(0, 4)} />
+    <WorkPreview experiences={workExperience.slice(0, 3)} />
+    <LatestPosts posts={posts.slice(0, 3)} />
+    <Connect />
   </Container>
 </BaseLayout>

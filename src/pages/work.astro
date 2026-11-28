@@ -1,8 +1,7 @@
 ---
-import PageHeader from "../components/ui/PageHeader.astro";
 import Container from "../components/ui/Container.astro";
-import TextLink from "../components/ui/TextLink.astro";
-import WorkItem from "../components/work/WorkItem.astro";
+import PageHero from "../components/ui/PageHero.astro";
+import WorkList from "../components/work/WorkList.astro";
 import { profile, socialLinks } from "../data/site";
 import { getWorkExperience } from "../data/work";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -16,31 +15,29 @@ const linkedin = socialLinks.find((link) => link.label === "LinkedIn");
   description="Work experience of Gus Jabung Al Fiansyah as a fullstack developer."
 >
   <Container>
-    <div class="space-y-10">
-      <PageHeader title="Work" />
-      <div>
-        For more information, see my{" "}
-        {
-          linkedin && (
-            <TextLink
+    <PageHero
+      title="Experience"
+      eyebrow={profile.role}
+      description="Where I've worked and what I've built along the way."
+    >
+      {
+        linkedin && (
+          <div class="animate mt-8">
+            <a
               href={linkedin.href}
-              external
-              ariaLabel={`${profile.name} on LinkedIn`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${profile.name} on LinkedIn`}
+              class="btn btn-secondary"
             >
-              LinkedIn
-            </TextLink>
-          )
-        }.
-      </div>
-      <ul class="flex flex-col space-y-4">
-        {
-          workExperience.map((experience) => (
-            <li class="animate">
-              <WorkItem experience={experience} showHighlights />
-            </li>
-          ))
-        }
-      </ul>
+              View LinkedIn
+            </a>
+          </div>
+        )
+      }
+    </PageHero>
+    <div class="animate">
+      <WorkList experiences={workExperience} showHighlights />
     </div>
   </Container>
 </BaseLayout>

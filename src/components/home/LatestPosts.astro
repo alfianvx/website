@@ -1,6 +1,6 @@
 ---
 import type { Post } from "../../types";
-import PostCard from "../blog/PostCard.astro";
+import PostList from "../blog/PostList.astro";
 import Section from "../ui/Section.astro";
 
 interface Props {
@@ -10,13 +10,6 @@ interface Props {
 const { posts } = Astro.props;
 ---
 
-<Section
-  title="Latest posts"
-  href="/blog"
-  linkLabel="See all posts"
-  class="space-y-6"
->
-  <ul class="flex flex-col gap-4">
-    {posts.map((post) => <li><PostCard post={post} /></li>)}
-  </ul>
+<Section title="Latest writing" label="Blog" href="/blog" linkLabel="All posts">
+  <PostList posts={posts} />
 </Section>

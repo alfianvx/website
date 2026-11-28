@@ -1,19 +1,46 @@
 ---
+import Divider from "./Divider.astro";
 import SectionHeading from "./SectionHeading.astro";
 
 interface Props {
   id?: string;
   title?: string;
-  /** Optional "See all ..." link rendered next to the title. */
+  /** Small eyebrow above the title. */
+  label?: string;
+  /** Optional "See all ..." button next to the title. */
   href?: string;
   linkLabel?: string;
+  /** Skip the divider above the section. */
+  flush?: boolean;
   class?: string;
 }
 
-const { id, title, href, linkLabel, class: className = "" } = Astro.props;
+const {
+  id,
+  title,
+  label,
+  href,
+  linkLabel,
+  flush = false,
+  class: className = "",
+} = Astro.props;
 ---
 
-<section id={id} class:list={["animate", className]}>
-  {title && <SectionHeading title={title} href={href} linkLabel={linkLabel} />}
-  <slot />
+<section id={id} class="animate">
+  {!flush && <Divider />}
+  {
+    title && (
+      <div class="pt-12 pb-8 sm:pt-20 sm:pb-10">
+        <SectionHeading
+          title={title}
+          label={label}
+          href={href}
+          linkLabel={linkLabel}
+        />
+      </div>
+    )
+  }
+  <div class={className}>
+    <slot />
+  </div>
 </section>

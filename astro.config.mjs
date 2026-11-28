@@ -29,18 +29,39 @@ export default defineConfig({
     ...(process.env.SKIP_KEYSTATIC ? [] : [keystatic()]),
   ],
 
+  // Type system (netra.sh-inspired), all via Google Fonts — Astro downloads
+  // the files at build time and self-hosts them, with subsets split so
+  // browsers only fetch what the page needs.
   fonts: [
     {
-      // Figtree (by Evan Desmond) via Google Fonts — Astro downloads the
-      // files at build time and serves them self-hosted, with subsets split so
-      // browsers only fetch what the page needs.
+      // Body copy.
       provider: fontProviders.google(),
-      name: "Figtree",
-      cssVariable: "--font-figtree",
-      weights: ["300 900"],
+      name: "Inter",
+      cssVariable: "--font-inter",
+      weights: ["100 900"],
       styles: ["normal"],
       subsets: ["latin", "latin-ext"],
       fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
+    },
+    {
+      // Display headings.
+      provider: fontProviders.google(),
+      name: "Bricolage Grotesque",
+      cssVariable: "--font-bricolage",
+      weights: ["200 800"],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+      fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
+    },
+    {
+      // Labels, dates and other metadata.
+      provider: fontProviders.google(),
+      name: "IBM Plex Mono",
+      cssVariable: "--font-plex-mono",
+      weights: ["400", "500"],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+      fallbacks: ["ui-monospace", "SFMono-Regular", "monospace"],
     },
   ],
 
