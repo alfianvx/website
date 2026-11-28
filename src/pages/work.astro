@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/ui/Icon.astro";
 import Container from "../components/ui/Container.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import WorkList from "../components/work/WorkList.astro";
@@ -12,7 +13,7 @@ const linkedin = socialLinks.find((link) => link.label === "LinkedIn");
 
 <BaseLayout
   title="Work"
-  description="Work experience of Gus Jabung Al Fiansyah as a fullstack developer."
+  description="Work experience of Gus Jabung Al Fiansyah as a software developer."
 >
   <Container>
     <PageHero
@@ -30,6 +31,7 @@ const linkedin = socialLinks.find((link) => link.label === "LinkedIn");
               aria-label={`${profile.name} on LinkedIn`}
               class="btn btn-secondary"
             >
+              <Icon name="linkedin" />
               View LinkedIn
             </a>
           </div>
