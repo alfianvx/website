@@ -4,8 +4,6 @@ export const profile = {
   name: "Gus Jabung Al Fiansyah",
   greeting: "Hola, I'm Gus Jabung!",
   role: "Fullstack Developer",
-  /** Shorter display name used in the header and hero. */
-  shortName: "Gus Jabung",
   intro: [
     "I'm a software engineer with 3 years of experience building end-to-end production systems, from user interfaces down to the APIs behind them.",
     "I start from the problem, figuring out what actually needs solving, weighing the trade-offs, and shipping something that holds up in production.",
