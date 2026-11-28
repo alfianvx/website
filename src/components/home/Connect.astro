@@ -5,47 +5,129 @@ import Divider from "../ui/Divider.astro";
 import Icon, { type IconName } from "../ui/Icon.astro";
 
 const email = socialLinks.find((link) => link.href.startsWith("mailto:"));
-const others = socialLinks.filter((link) => link !== email);
+const address = email?.href.replace("mailto:", "");
+
+/** One row per channel: what it is, the handle people will see, and an
+ *  icon. Handles come from the URLs, so `socialLinks` stays the only source. */
+const channels = socialLinks.map((link) => {
+  if (link === email) {
+    return { name: "Email", handle: address, icon: "mail" as IconName, href: link.href, external: false };
+  }
+  const path = new URL(link.href).pathname.replace(/\/$/, "");
+  const handle = link.label === "LinkedIn" ? path.replace(/^\/in\//, "in/") : `@${path.slice(1)}`;
+  return { name: link.label, handle, icon: link.label.toLowerCase() as IconName, href: link.href, external: true };
+});
 ---
 
+<!-- Contact: two-tone headline and message, the email as a large link with
+     a copy button, a hairline grid of every channel, then the ASCII strip
+     rising into the footer. -->
 <section id="lets-connect" class="animate">
   <Divider />
-  <div class="grid gap-6 py-12 sm:grid-cols-[220px_1fr] sm:gap-10 sm:py-20">
-    <div class="space-y-2">
-      <p class="label">Contact</p>
-      <h2 class="heading-lg">Let's talk</h2>
-    </div>
-    <div class="space-y-6 sm:pt-8">
-      <p class="max-w-md text-[15px] sm:text-base">{connectMessage}</p>
-      <div class="flex flex-wrap gap-2">
-        {
-          email && (
-            <a href={email.href} aria-label={`Email ${profile.name}`} class="btn btn-primary">
-              <Icon name="mail" />
-              Send an email
-            </a>
-          )
-        }
-        {
-          others.map((link) => (
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${profile.name} on ${link.label}`}
-              class="btn btn-secondary"
+  <div class="py-12 sm:py-20">
+    <p class="label">Contact</p>
+    <h2 class="heading-xl mt-3">
+      Got an idea in mind?
+      <span class="block text-neutral-400 dark:text-neutral-600">Let's build it together.</span>
+    </h2>
+    <p class="mt-5 max-w-lg text-[15px] text-neutral-600 sm:mt-6 sm:text-lg dark:text-neutral-400">
+      {connectMessage}
+    </p>
+
+    {
+      email && (
+        <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mt-10">
+          <a
+            href={email.href}
+            aria-label={`Email ${profile.name}`}
+            class="group inline-flex items-center gap-2 font-display text-[clamp(20px,5vw,32px)] leading-tight font-medium tracking-[-0.03em] text-neutral-950 underline decoration-line decoration-1 underline-offset-[6px] transition-colors hover:decoration-current dark:text-neutral-50"
+          >
+            {address}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              class="size-5 text-neutral-400 group-hover:text-neutral-950 sm:size-6 dark:group-hover:text-neutral-50 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] transition duration-300 group-hover:translate-x-px group-hover:-translate-y-px"
             >
-              <Icon name={link.label.toLowerCase() as IconName} />
-              {link.label}
-            </a>
-          ))
-        }
-      </div>
-    </div>
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-copy={address}
+            aria-label="Copy email address"
+          >
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+      )
+    }
   </div>
+
+  <!-- One cell per channel; the 1px gaps over a line-coloured background
+       draw the hairlines, like the hero facts strip. -->
+  <Divider />
+  <ul class="bleed grid gap-px bg-line sm:grid-cols-3">
+    {
+      channels.map((channel, i) => (
+        <li class:list={["bg-page", i > 0 && "x-top sm:[--x-lo:-1px] sm:[--x-r:0]"]}>
+          <a
+            href={channel.href}
+            {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            aria-label={`${profile.name} — ${channel.name}`}
+            class="group flex items-center justify-between gap-4 px-(--gutter) py-5 transition-colors hover:bg-surface sm:py-7"
+          >
+            <span class="flex min-w-0 items-center gap-3">
+              <span class="flex size-9 shrink-0 items-center justify-center border border-line text-neutral-950 dark:text-neutral-50">
+                <Icon name={channel.icon} />
+              </span>
+              <span class="min-w-0">
+                <span class="block font-mono text-[11px] font-medium tracking-[0.08em] text-neutral-400 uppercase dark:text-neutral-600">
+                  {channel.name}
+                </span>
+                <span class="block truncate text-sm font-medium text-neutral-950 dark:text-neutral-50">
+                  {channel.handle}
+                </span>
+              </span>
+            </span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              class="size-4 shrink-0 text-neutral-400 group-hover:text-neutral-950 dark:group-hover:text-neutral-50 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] transition duration-300 group-hover:translate-x-px group-hover:-translate-y-px"
+            >
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <Divider />
+
   <!-- Closing strip: the hero's ASCII field, mirrored to rise from the
        bottom of the page into the footer divider. -->
   <div class="relative bleed h-28 sm:h-36">
     <AsciiField bias="center" fade="up" seed={5} />
   </div>
 </section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    const label = button.querySelector("[data-copy-label]");
+    let timer: number | undefined;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+      } catch {
+        return;
+      }
+      if (label) label.textContent = "Copied";
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (label) label.textContent = "Copy";
+      }, 1600);
+    });
+  }
+</script>

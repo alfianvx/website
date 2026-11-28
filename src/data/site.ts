@@ -15,6 +15,9 @@ export const profile = {
     "Portfolio of Gus Jabung Al Fiansyah — a software developer building end-to-end scalable systems with React, Python, and Java Spring.",
 } as const;
 
+/** Main tools, listed under the calls to action in the home hero. */
+export const heroStack = ["TypeScript", "React", "Next.js", "Python", "Java Spring"] as const;
+
 /** Metrics in the strip at the bottom of the home hero — what a recruiter
  *  scans for: seniority, proof of delivery, breadth, and where to dig in.
  *  `value` is shown large; `unit` sits next to it in small type. The

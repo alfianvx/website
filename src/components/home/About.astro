@@ -33,6 +33,11 @@ const [, lead, ...rest] = profile.intro;
               "group relative isolate bg-page px-(--gutter) py-7 sm:py-9",
               i === workPrinciples.length - 1 && "edge-last",
               i === workPrinciples.length - 2 && "edge-last-sm",
+              // "+" marks on every crossing (see ProjectGrid).
+              i > 0 && "x-top",
+              i > 0 && i % 2 === 0 && "sm:[--x-r:0]",
+              i % 2 === 1 && "sm:[--x-lo:-1px]",
+              i === workPrinciples.length - 1 && "x-bl [--x-b:0] sm:[--x-b:1]",
             ]}
           >
             <AsciiField hover bias="right" fade="edges" seed={i + 3} />

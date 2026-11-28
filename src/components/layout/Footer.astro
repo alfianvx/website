@@ -1,17 +1,14 @@
 ---
-import { profile, socialLinks } from "../../data/site";
+import { profile } from "../../data/site";
 import Container from "../ui/Container.astro";
 import Divider from "../ui/Divider.astro";
-import Icon, { type IconName } from "../ui/Icon.astro";
 import ThemeMenu from "./ThemeMenu.astro";
-
-const links = socialLinks.filter((link) => !link.href.startsWith("mailto:"));
 ---
 
 <footer class="relative z-[1] animate text-sm">
   <Container>
     <Divider />
-    <!-- One row at every size: copyright on the left, icon links and the
+    <!-- One row at every size: copyright on the left, "back to top" and the
          theme toggle on the right (extra bottom padding clears the home
          indicator on phones). -->
     <div class="flex items-center justify-between gap-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-6">
@@ -19,22 +16,36 @@ const links = socialLinks.filter((link) => !link.href.startsWith("mailto:"));
         © {new Date().getFullYear()} {profile.name}
       </span>
       <div class="-mr-2 flex items-center gap-1">
-        {
-          links.map((link) => (
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.label}
-              title={link.label}
-              class="btn btn-ghost btn-sm btn-icon"
-            >
-              <Icon name={link.label.toLowerCase() as IconName} />
-            </a>
-          ))
-        }
+        <button type="button" class="group btn btn-ghost btn-sm" data-back-to-top>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            class="size-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+          >
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+          </svg>
+          Back to top
+        </button>
         <ThemeMenu />
       </div>
     </div>
   </Container>
 </footer>
+
+<script>
+  // Delegated so it keeps working after view-transition swaps. Uses Lenis
+  // when it is running (see BaseLayout) so the scroll eases like the rest
+  // of the page.
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest("[data-back-to-top]")) return;
+    const lenis = (window as any).lenis;
+    if (lenis) {
+      lenis.scrollTo(0);
+    } else {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    }
+  });
+</script>

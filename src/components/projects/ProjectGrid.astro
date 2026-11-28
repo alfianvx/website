@@ -1,6 +1,7 @@
 ---
 import type { Project } from "../../types";
 import AsciiField from "../ui/AsciiField.astro";
+import Divider from "../ui/Divider.astro";
 import ProjectCard from "./ProjectCard.astro";
 
 interface Props {
@@ -20,10 +21,19 @@ const borders = (i: number) => [
   // Bottom-row cells sit on the divider below (see `.edge-last` in CSS).
   i === n - 1 && "edge-last",
   i === n - 2 && "edge-last-sm",
+  // "+" marks on every crossing: on mobile where each row line meets the
+  // rails; from `sm` left cells mark the left rail, right cells the centre
+  // column line and the right rail, and the last right cell also its
+  // bottom corner.
+  i > 0 && "x-top",
+  i > 0 && i % 2 === 0 && "sm:[--x-r:0]",
+  i % 2 === 1 && "sm:[--x-lo:-1px]",
+  i === n - 1 && "x-bl [--x-b:0] sm:[--x-b:1]",
 ];
 ---
 
-<div class="bleed grid border-t border-line sm:grid-cols-2">
+<Divider />
+<div class="bleed grid sm:grid-cols-2">
   {
     projects.map((project, i) => (
       <ProjectCard project={project} class:list={borders(i)} />

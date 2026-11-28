@@ -1,4 +1,5 @@
 ---
+import Divider from "../ui/Divider.astro";
 import type { Post } from "../../types";
 import { formatDate } from "../../utils/date";
 import ArrowIcon from "../ui/ArrowIcon.astro";
@@ -12,7 +13,8 @@ const { posts } = Astro.props;
 ---
 
 <!-- Table-like rows spanning rail to rail: date | title + summary | arrow. -->
-<ul class="bleed divide-y divide-line border-t border-line">
+<Divider />
+<ul class="bleed divide-y divide-line x-rows">
   {
     posts.map((post, i) => (
       <li>

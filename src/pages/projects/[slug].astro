@@ -47,6 +47,7 @@ const meta = [
           <div
             class:list={[
               "space-y-2 border-line px-(--gutter) py-6",
+              i > 0 && "x-top x-bl [--x-b:0] sm:[--x-lo:-1px] sm:[--x-r:0] sm:[--x-b:1]",
               i < meta.length - 1 && "border-b sm:border-b-0 sm:border-r",
             ]}
           >
@@ -63,7 +64,8 @@ const meta = [
       <div class="pt-12 pb-6 sm:pt-14">
         <h2 class="heading-lg">Highlights</h2>
       </div>
-      <ol class="bleed divide-y divide-line border-t border-line">
+      <Divider />
+      <ol class="bleed divide-y divide-line x-rows">
         {
           project.highlights.map((highlight, i) => (
             <li
