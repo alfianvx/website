@@ -8,7 +8,7 @@ const reader = createReader(process.cwd(), keystaticConfig);
 export async function getWorkExperience(): Promise<WorkExperience[]> {
   const entries = await reader.collections.work.all();
   return entries
-    .sort((a, b) => a.entry.order - b.entry.order)
+    .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0))
     .map(({ entry }) => ({
       company: entry.company,
       role: entry.role,

@@ -8,7 +8,7 @@ const reader = createReader(process.cwd(), keystaticConfig);
 export async function getProjects(): Promise<Project[]> {
   const entries = await reader.collections.projects.all();
   return entries
-    .sort((a, b) => a.entry.order - b.entry.order)
+    .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0))
     .map(({ slug, entry }) => ({
       slug,
       title: entry.title,

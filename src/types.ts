@@ -14,7 +14,7 @@ export interface Post {
   description: string;
   /** ISO date, e.g. "2026-09-12" */
   pubDate: string;
-  content: string[];
+  content: readonly string[];
 }
 
 export interface WorkExperience {
@@ -22,7 +22,7 @@ export interface WorkExperience {
   role: string;
   /** e.g. "Jan 2024 - Present" */
   period: string;
-  highlights: string[];
+  highlights: readonly string[];
 }
 
 export interface Project {
@@ -31,6 +31,6 @@ export interface Project {
   description: string;
   period: string;
   role: string;
-  tech: string[];
-  highlights: string[];
+  tech: readonly string[];
+  highlights: readonly string[];
 }
