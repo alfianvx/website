@@ -3,14 +3,14 @@ interface Props {
   class?: string;
 }
 
-const { class: className = "" } = Astro.props;
+const { class: className = "size-5" } = Astro.props;
 ---
 
 <svg
   xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 24 24"
   aria-hidden="true"
-  class:list={["size-5 fill-none stroke-2 stroke-current", className]}
+  class:list={["fill-none stroke-2 stroke-current", className]}
 >
   <line
     x1="5"

@@ -2,6 +2,7 @@
 import { connectMessage, profile, socialLinks } from "../../data/site";
 import AsciiField from "../ui/AsciiField.astro";
 import Divider from "../ui/Divider.astro";
+import Icon, { type IconName } from "../ui/Icon.astro";
 
 const email = socialLinks.find((link) => link.href.startsWith("mailto:"));
 const others = socialLinks.filter((link) => link !== email);
@@ -20,6 +21,7 @@ const others = socialLinks.filter((link) => link !== email);
         {
           email && (
             <a href={email.href} aria-label={`Email ${profile.name}`} class="btn btn-primary">
+              <Icon name="mail" />
               Send an email
             </a>
           )
@@ -33,6 +35,7 @@ const others = socialLinks.filter((link) => link !== email);
               aria-label={`${profile.name} on ${link.label}`}
               class="btn btn-secondary"
             >
+              <Icon name={link.label.toLowerCase() as IconName} />
               {link.label}
             </a>
           ))
