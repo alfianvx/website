@@ -1,25 +1,49 @@
 ---
-import { profile } from "../../data/site";
+import { profile, workPrinciples } from "../../data/site";
 import AsciiField from "../ui/AsciiField.astro";
 import Divider from "../ui/Divider.astro";
 
 // The hero already uses the first intro paragraph; the rest go here.
-const [, ...paragraphs] = profile.intro;
+const [, lead, ...rest] = profile.intro;
 ---
 
 <section class="animate">
   <Divider />
-  <div class="grid gap-6 py-12 sm:grid-cols-[220px_1fr] sm:gap-10 sm:py-20">
-    <div class="flex flex-col gap-2">
+  <div class="grid gap-6 pt-12 pb-10 sm:grid-cols-[220px_1fr] sm:gap-10 sm:pt-20 sm:pb-14">
+    <div class="space-y-2">
       <p class="label">About</p>
       <h2 class="heading-lg">How I work</h2>
-      <!-- Fills the empty space under the heading on desktop. -->
-      <div class="relative mt-4 hidden min-h-32 flex-1 sm:block">
-        <AsciiField bias="none" fade="edges" seed={2} />
-      </div>
     </div>
     <div class="space-y-4 text-[15px] sm:pt-8 sm:text-base">
-      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="max-w-xl text-pretty text-neutral-950 dark:text-neutral-50">{lead}</p>
+      {rest.map((paragraph) => <p class="max-w-xl text-pretty">{paragraph}</p>)}
     </div>
+  </div>
+
+  <!-- Numbered steps: one column on phones, 2×2 from `sm`. The 1px gaps
+       over a line-coloured background draw the hairlines; each cell
+       lights up an ASCII field on hover like the project cards. -->
+  <div class="relative">
+    <Divider />
+    <ol class="bleed grid gap-px bg-line sm:grid-cols-2">
+      {
+        workPrinciples.map((step, i) => (
+          <li
+            class:list={[
+              "group relative isolate bg-page px-(--gutter) py-7 sm:py-9",
+              i === workPrinciples.length - 1 && "edge-last",
+              i === workPrinciples.length - 2 && "edge-last-sm",
+            ]}
+          >
+            <AsciiField hover bias="right" fade="edges" seed={i + 3} />
+            <span class="meta">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="mt-3 font-display text-lg leading-snug font-medium tracking-[-0.02em] sm:mt-4 sm:text-xl">
+              {step.title}
+            </h3>
+            <p class="mt-2 max-w-md text-[14px] leading-relaxed text-pretty sm:text-[15px]">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>
