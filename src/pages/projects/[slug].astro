@@ -1,6 +1,7 @@
 ---
 import BackLink from "../../components/ui/BackLink.astro";
 import Container from "../../components/ui/Container.astro";
+import Icon from "../../components/ui/Icon.astro";
 import Divider from "../../components/ui/Divider.astro";
 import PageHero from "../../components/ui/PageHero.astro";
 import TechTags from "../../components/ui/TechTags.astro";
@@ -36,31 +37,23 @@ const meta = [
       eyebrow={project.period}
       description={project.description}
     >
-      <div class="animate mt-8 flex flex-wrap gap-2">
-        <BackLink href="/projects" label="All projects" />
-        {
-          project.url && (
+      <BackLink slot="top" href="/projects" label="All projects" />
+      {
+        project.url && (
+          <div class="animate mt-8">
             <a
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="group btn btn-primary btn-sm w-fit pr-2"
+              class="btn btn-primary btn-sm w-fit pl-2.5"
             >
+              <Icon name="globe" />
               Visit website
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                class="size-4 fill-none stroke-2 stroke-current transition-transform duration-300 ease-in-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              >
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="8 7 17 7 17 16" />
-              </svg>
               <span class="sr-only">(opens in a new tab)</span>
             </a>
-          )
-        }
-      </div>
+          </div>
+        )
+      }
     </PageHero>
     <Divider />
     <dl class="animate bleed grid sm:grid-cols-3">

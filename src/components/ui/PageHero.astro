@@ -4,7 +4,8 @@ import AsciiField from "./AsciiField.astro";
 /**
  * Top-of-page hero: an animated ASCII field fading out behind a small eyebrow, a
  * large display title and an optional description. Extra content goes in
- * the default slot; the `title` slot overrides the plain title text.
+ * the default slot; the `title` slot overrides the plain title text and
+ * the `top` slot sits above everything (e.g. a back link).
  */
 interface Props {
   title: string;
@@ -19,6 +20,13 @@ const { title, eyebrow, description } = Astro.props;
 <section class="relative bleed px-(--gutter) pt-14 pb-12 sm:pt-24 sm:pb-20">
   <AsciiField />
   <div class="relative">
+    {
+      Astro.slots.has("top") && (
+        <div class="animate mb-8 sm:mb-10">
+          <slot name="top" />
+        </div>
+      )
+    }
     {eyebrow && <p class="animate label">{eyebrow}</p>}
     <h1 class="animate heading-xl mt-2 max-w-[600px] sm:mt-3">
       <slot name="title">{title}</slot>
