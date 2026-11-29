@@ -2,6 +2,7 @@
 import About from "../components/home/About.astro";
 import Connect from "../components/home/Connect.astro";
 import Hero from "../components/home/Hero.astro";
+import Journey from "../components/home/Journey.astro";
 import LatestPosts from "../components/home/LatestPosts.astro";
 import ProjectsPreview from "../components/home/ProjectsPreview.astro";
 import WorkPreview from "../components/home/WorkPreview.astro";
@@ -17,10 +18,11 @@ const projects = await getProjects();
 const workExperience = await getWorkExperience();
 ---
 
-<BaseLayout title="Home" description={profile.defaultDescription}>
+<BaseLayout description={profile.defaultDescription}>
   <Container>
     <Hero />
     <About />
+    <Journey />
     <ProjectsPreview projects={projects.slice(0, 4)} />
     <WorkPreview experiences={workExperience.slice(0, 3)} />
     <LatestPosts posts={posts.slice(0, 3)} />

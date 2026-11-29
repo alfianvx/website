@@ -23,6 +23,18 @@ interface Props {
 
 const { project } = Astro.props;
 
+const origin = Astro.site ?? Astro.url.origin;
+const schema = {
+  "@type": "CreativeWork",
+  name: project.title,
+  description: project.description,
+  url: new URL(Astro.url.pathname, origin).toString(),
+  dateCreated: project.period.match(/\d{4}/)?.[0],
+  keywords: project.tech.join(", "),
+  creator: { "@id": `${new URL("/", origin)}#person` },
+  ...(project.url ? { sameAs: project.url } : {}),
+};
+
 const meta = [
   { label: "Role", value: project.role },
   { label: "Year", value: project.period },
@@ -30,7 +42,7 @@ const meta = [
 ];
 ---
 
-<BaseLayout title={project.title} description={project.description}>
+<BaseLayout title={project.title} description={project.description} schema={schema}>
   <Container>
     <PageHero
       title={project.title}

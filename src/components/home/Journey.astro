@@ -1,0 +1,83 @@
+---
+import { journey } from "../../data/site";
+import Divider from "../ui/Divider.astro";
+import Section from "../ui/Section.astro";
+
+const last = journey.length - 1;
+---
+
+<!-- Timeline from software developer into AI, oldest first. Rows span
+     rail to rail like the work list: period | stage, title, story, tags.
+     A vertical line links the steps; the current one gets a live dot. -->
+<Section title="From software developer to AI" label="Journey">
+  <Divider />
+  <ol class="bleed divide-y divide-line x-rows">
+    {
+      journey.map((step, i) => (
+        <li
+          class:list={[
+            "rail-row grid gap-x-6 gap-y-2 px-(--gutter) py-6 sm:grid-cols-[160px_1fr] sm:py-8",
+            i === last && "edge-last",
+          ]}
+        >
+          <div class="meta flex items-center gap-2.5 pt-1 whitespace-nowrap sm:items-start sm:pt-1.5">
+            <span
+              aria-hidden="true"
+              class:list={[
+                "relative inline-flex size-2 shrink-0 sm:mt-[5px]",
+                i === last ? "bg-neutral-950 dark:bg-neutral-50" : "border border-neutral-400 dark:border-neutral-600",
+              ]}
+            >
+              {i === last && (
+                <span class="journey-ping absolute inset-0 bg-neutral-950 dark:bg-neutral-50" />
+              )}
+            </span>
+            {step.period}
+          </div>
+          <div class="min-w-0">
+            <p
+              class:list={[
+                "label",
+                i === last && "text-neutral-950 dark:text-neutral-50",
+              ]}
+            >
+              {step.stage}
+            </p>
+            <h3 class="mt-1.5 font-display text-lg leading-snug font-medium tracking-[-0.02em] sm:text-xl">
+              {step.title}
+            </h3>
+            <p class="mt-2 max-w-xl text-[14px] leading-relaxed text-pretty sm:text-[15px]">{step.body}</p>
+            <ul class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12px] text-neutral-500">
+              {step.tags.map((tag, t) => (
+                <li class="flex items-center gap-2.5">
+                  {t > 0 && <span class="size-0.5 bg-neutral-400 dark:bg-neutral-600" aria-hidden="true" />}
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
+
+<style>
+  .journey-ping {
+    animation: journey-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes journey-ping {
+    75%,
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journey-ping {
+      animation: none;
+    }
+  }
+</style>
