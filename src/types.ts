@@ -31,6 +31,8 @@ export interface Project {
   description: string;
   period: string;
   role: string;
+  /** Live site, when it is public. */
+  url?: string;
   tech: readonly string[];
   highlights: readonly string[];
 }

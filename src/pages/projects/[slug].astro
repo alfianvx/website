@@ -36,8 +36,30 @@ const meta = [
       eyebrow={project.period}
       description={project.description}
     >
-      <div class="animate mt-8">
+      <div class="animate mt-8 flex flex-wrap gap-2">
         <BackLink href="/projects" label="All projects" />
+        {
+          project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group btn btn-primary btn-sm w-fit pr-2"
+            >
+              Visit website
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                class="size-4 fill-none stroke-2 stroke-current transition-transform duration-300 ease-in-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="8 7 17 7 17 16" />
+              </svg>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          )
+        }
       </div>
     </PageHero>
     <Divider />

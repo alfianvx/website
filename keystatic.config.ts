@@ -94,6 +94,10 @@ export default config({
           description: 'e.g. "Fullstack Developer @ Ladeva Software"',
           validation: { isRequired: true },
         }),
+        url: fields.url({
+          label: "Website",
+          description: "Live site URL; leave empty if it isn't public",
+        }),
         tech: fields.array(fields.text({ label: "Technology" }), {
           label: "Tech stack",
           itemLabel: ({ value }: { value: string }) => value,

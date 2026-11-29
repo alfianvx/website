@@ -15,6 +15,7 @@ export async function getProjects(): Promise<Project[]> {
       description: entry.description,
       period: entry.period,
       role: entry.role,
+      url: entry.url ?? undefined,
       tech: entry.tech,
       highlights: entry.highlights,
     }));
