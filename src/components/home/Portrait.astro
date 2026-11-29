@@ -98,7 +98,14 @@ const light = portraitText(parseLevels(portraitLevels), false);
       const selector = el.dataset.portraitAvoid;
       if (!selector || !wide.matches) return undefined;
       const box = el.getBoundingClientRect();
-      const rects = [...document.querySelectorAll(selector)].map((n) => n.getBoundingClientRect());
+      // Measure the content itself (text lines, inline boxes), not the
+      // element boxes: block elements like the headline span the whole
+      // text column and would wipe the portrait's left side.
+      const range = document.createRange();
+      const rects = [...document.querySelectorAll(selector)].flatMap((n) => {
+        range.selectNodeContents(n);
+        return [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+      });
       const cw = box.width / cols;
       const ch = box.height / rows;
       return (x: number, y: number) => {
