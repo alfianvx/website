@@ -1,6 +1,6 @@
 ---
 import { getProjects } from "../../data/projects";
-import { heroFacts, heroStack, profile, socialLinks } from "../../data/site";
+import { availability, heroFacts, profile, socialLinks } from "../../data/site";
 import ArrowIcon from "../ui/ArrowIcon.astro";
 import Divider from "../ui/Divider.astro";
 import Icon from "../ui/Icon.astro";
@@ -16,7 +16,7 @@ const facts = heroFacts.map((fact) =>
 );
 ---
 
-<!-- Home hero: two-tone headline, intro, calls to action, main stack, a
+<!-- Home hero: two-tone headline, intro, calls to action, availability, a
      scroll cue and the ASCII
      portrait standing on the bottom line at the right. The hero alone fills
      the first screen (viewport minus the 4rem fixed header); the strip of
@@ -75,23 +75,18 @@ const facts = heroFacts.map((fact) =>
       }
     </div>
 
-    <!-- Main tools, as quiet mono text split by hairline dots. -->
-    <div class="animate mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-10">
-      <span class="font-mono text-[11px] font-medium tracking-[0.08em] text-neutral-400 uppercase dark:text-neutral-600">
-        Stack
-      </span>
-      <span class="h-px w-6 bg-line" aria-hidden="true"></span>
-      <ul class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12px] text-neutral-600 sm:text-[13px] dark:text-neutral-400">
-        {
-          heroStack.map((item, i) => (
-            <li class="flex items-center gap-2.5">
-              {i > 0 && <span class="size-0.5 bg-neutral-400 dark:bg-neutral-600" aria-hidden="true" />}
-              {item}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <!-- Availability: a live green dot and a quiet mono label. -->
+    {
+      availability.open && (
+        <p class="animate mt-8 flex items-center gap-2.5 font-mono text-[12px] text-neutral-600 sm:mt-10 sm:text-[13px] dark:text-neutral-400">
+          <span class="relative inline-flex size-2 shrink-0" aria-hidden="true">
+            <span class="status-ping absolute inset-0 rounded-full bg-emerald-500" />
+            <span class="relative size-2 rounded-full bg-emerald-500" />
+          </span>
+          {availability.label}
+        </p>
+      )
+    }
 
     <!-- Scroll cue on the hero's bottom line, from `sm`. -->
     <a
@@ -152,7 +147,15 @@ const facts = heroFacts.map((fact) =>
     50% { transform: translateY(3px); }
   }
 
+  .status-ping {
+    animation: status-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes status-ping {
+    75%, 100% { transform: scale(2.2); opacity: 0; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .scroll-cue { animation: none; }
+    .scroll-cue, .status-ping { animation: none; }
   }
 </style>

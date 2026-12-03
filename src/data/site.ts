@@ -3,32 +3,37 @@ import type { NavItem, SocialLink } from "../types";
 export const profile = {
   name: "Gus Jabung Al Fiansyah",
   greeting: "Hola, I'm Gus Jabung!",
-  role: "Software Engineer, AI",
+  role: "Software Developer",
   /** Short tagline shown under the greeting on the home hero. */
-  tagline: "Software engineer, building with AI.",
+  tagline: "Software developer, shipping products end to end.",
   intro: [
-    "I'm a software engineer with 3 years of shipping end-to-end production systems, now focused on AI: RAG pipelines, local LLMs and the apps built around them, in TypeScript and Bun.",
-    "I start from the problem: what actually needs solving, whether AI is the right tool for it, and what it takes to make the result reliable enough to trust in production.",
+    "I'm a software developer with 3 years of shipping end-to-end production systems, from e-commerce and e-learning to SaaS and internal tools, mostly in TypeScript, Next.js and Bun. Lately I've also been building with AI: RAG pipelines and local LLMs.",
+    "I start from the problem: what actually needs solving, the simplest solution that works, and what it takes to keep it reliable in production.",
     "Here I document what I build, the experiments behind it, and what I learn along the way. Thanks for dropping by.",
   ],
   /** Default meta description (keep it around 150–160 characters). */
   defaultDescription:
-    "Gus Jabung Al Fiansyah is a software engineer building production apps and AI systems (RAG, local LLMs, agents) with TypeScript and Bun.",
+    "Gus Jabung Al Fiansyah is a software developer who designs, builds and ships full-stack web apps end to end with TypeScript, Next.js and Bun.",
   /** Topics for the schema.org Person node. */
   knowsAbout: [
-    "Software engineering",
+    "Software development",
     "Full-stack web development",
-    "Artificial intelligence",
-    "Large language models",
-    "Retrieval-augmented generation",
-    "Local LLMs",
     "TypeScript",
+    "Java",
+    "Next.js",
     "Bun",
+    "Laravel",
+    "Retrieval-augmented generation",
+    "Large language models",
   ],
 } as const;
 
-/** Main tools, listed under the calls to action in the home hero. */
-export const heroStack = ["TypeScript", "Bun"] as const;
+/** Availability status under the calls to action in the home hero.
+ *  Set `open` to false to hide it. */
+export const availability = {
+  open: true,
+  label: "Open to new opportunities",
+} as const;
 
 /** Metrics in the strip at the bottom of the home hero — what a recruiter
  *  scans for: seniority, proof of delivery, breadth, and where to dig in.
@@ -45,23 +50,23 @@ export const heroFacts = [
 export const workPrinciples = [
   {
     title: "Start from the problem",
-    body: "Before writing code I find out who will use it, what slows them down today and whether AI is the right tool at all. Sometimes plain code is the better answer.",
+    body: "Before writing code I find out who will use it, what slows them down today and what the simplest fix is. Often less code is the better answer.",
   },
   {
     title: "Own it end to end",
-    body: "From the UI and its reusable components to the API, the database and the retrieval pipeline behind it, I build the whole slice so nothing gets lost between layers.",
+    body: "From the UI and its reusable components to the API, the database and the deployment behind it, I build the whole slice so nothing gets lost between layers.",
   },
   {
     title: "Measure, don't guess",
-    body: "Model output is non-deterministic, so I treat prompts like code: versioned, tested against real examples and evaluated before a change ships.",
+    body: "I back decisions with evidence: tests against real cases, profiling before optimising and production metrics instead of hunches.",
   },
   {
     title: "Ship and keep it healthy",
-    body: "TypeScript end to end on Bun, with tests and CI/CD, keeps releases boring. After launch I watch cost, latency and output quality, and iterate on feedback from the people using it.",
+    body: "TypeScript end to end on Bun, with tests and CI/CD, keeps releases boring. After launch I watch errors, performance and usage, and iterate on feedback from the people using it.",
   },
 ] as const;
 
-/** "Journey" timeline on the home page: from software developer into AI,
+/** "Journey" timeline on the home page: from first internship to today,
  *  oldest first. The last step is shown as the current one. */
 export const journey = [
   {
@@ -88,8 +93,8 @@ export const journey = [
   {
     period: "2026",
     stage: "Now",
-    title: "Moving into AI",
-    body: "Today I'm building a chatbot that answers from a private knowledge base, with RAG and a local LLM at its core so the data never leaves the machine. Same production habits, a new kind of system.",
+    title: "Building with AI",
+    body: "Today I'm building a chatbot that answers from a private knowledge base, with RAG and a local LLM at its core so the data never leaves the machine. Same production habits, applied to a new kind of system.",
     tags: ["TypeScript", "Bun", "RAG", "Local LLMs"],
   },
 ] as const;
